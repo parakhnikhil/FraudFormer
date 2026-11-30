@@ -3,6 +3,7 @@
 **Transformer-Based Sequential Fraud Detection for Card Transactions**
 
 CSCI 6366 (Neural Networks and Deep Learning) course project, George Washington University
+
 Author: Nikhil Parakh
 
 ## Overview
@@ -37,22 +38,6 @@ Datasets are not included in this repo. Download them from the links above and p
 - Time-based train/test split
 - Class weighting or resampling for imbalance (fraud is rare)
 
-## Project Structure
-
-```
-FraudFormer/
-├── data/            # datasets (not tracked)
-├── notebooks/       # exploration and analysis
-├── src/
-│   ├── preprocess.py
-│   ├── dataset.py
-│   ├── model.py
-│   ├── baselines.py
-│   └── train.py
-├── results/         # metrics and plots
-├── requirements.txt
-└── README.md
-```
 
 ## Setup
 
@@ -65,9 +50,6 @@ pip install -r requirements.txt
 ## Usage
 
 ```bash
-python src/preprocess.py
-python src/baselines.py
-python src/train.py --seq_len 32
 ```
 
 ## References

@@ -1,0 +1,33 @@
+# Data handling
+pandas>=2.0
+pyarrow>=14.0
+numpy>=1.24
+
+# Classical ML / baselines
+scikit-learn>=1.3
+xgboost>=2.0
+lightgbm>=4.0
+
+# Deep learning
+torch>=2.1
+
+# Config, utilities
+pyyaml>=6.0
+tqdm>=4.66
+
+# Visualization
+matplotlib>=3.7
+seaborn>=0.13
+
+# Notebooks
+jupyter>=1.0
+ipykernel>=6.25
+
+# Data download (IEEE-CIS from Kaggle)
+kaggle>=1.6
+
+# Experiment tracking (optional)
+tensorboard>=2.15
+
+# Testing
+pytest>=7.4
