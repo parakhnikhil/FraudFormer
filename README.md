@@ -14,6 +14,8 @@ The main question: **does transaction history help detect fraud better than look
 
 **Answer: yes.** With 8 past transactions, test PR-AUC rises from **0.88 to 0.95**. When 9 in 10 alerts must be real fraud, the model catches **94%** of fraud instead of 74%.
 
+📊 **Slides:** [FraudFormer: Does Card History Help Detect Fraud? (PDF)](<reports/presentation/FraudFormer Does Card History Help Detect Fraud.pdf>)
+
 ## Data
 
 | Dataset | Type | Use |
@@ -21,7 +23,36 @@ The main question: **does transaction history help detect fraud better than look
 | [IBM TabFormer](https://github.com/IBM/TabFormer) | Synthetic, ~24M transactions, 0.12% fraud | Used in this project |
 | [IEEE-CIS Fraud Detection](https://www.kaggle.com/competitions/ieee-fraud-detection) | Real, ~590k transactions | Explored only (future work) |
 
-The datasets are not included in this repo. Download the zip files and put them in `data/raw/`.
+### What to download
+
+The datasets are not included in this repo. Download the two zip files below and put them in `data/raw/` with exactly these names. The notebooks read them from there.
+
+| Save as | Download from | Files inside the zip that are used |
+|---|---|---|
+| `data/raw/tabformer.zip` | Kaggle: [Credit Card Transactions (IBM)](https://www.kaggle.com/datasets/ealtman2019/credit-card-transactions), "Download" button | `credit_card_transactions-ibm_v2.csv` (main table), `sd254_cards.csv`, `sd254_users.csv` |
+| `data/raw/ieee-fraud-detection.zip` *(optional)* | Kaggle: [IEEE-CIS Fraud Detection](https://www.kaggle.com/competitions/ieee-fraud-detection/data). Accept the competition rules first. | `train_transaction.csv`, `train_identity.csv` |
+
+With the [Kaggle CLI](https://github.com/Kaggle/kaggle-api) (needs a Kaggle API token):
+
+```bash
+mkdir -p data/raw && cd data/raw
+kaggle datasets download -d ealtman2019/credit-card-transactions && mv credit-card-transactions.zip tabformer.zip
+kaggle competitions download -c ieee-fraud-detection      # optional, saves ieee-fraud-detection.zip
+```
+
+You don't need to unzip anything. `DataSource.load()` extracts the needed CSVs and converts them to Parquet the first time it runs, and skips those steps afterwards:
+
+```
+data/
+├── raw/
+│   ├── tabformer.zip
+│   ├── tabformer/                  # extracted CSVs (created)
+│   ├── ieee-fraud-detection.zip    # optional
+│   └── ieee/                       # extracted CSVs (created)
+└── processed/                      # Parquet + tabformer_clean.parquet + tabformer_meta.json (created)
+```
+
+Only TabFormer is needed to reproduce the results. This is the same data as IBM's [TabFormer](https://github.com/IBM/TabFormer) repo, packaged with the `_v2` file names the code expects.
 
 **Time-based split:**
 
@@ -98,7 +129,9 @@ FraudFormer/
 │   ├── preprocess.ipynb # 2. run preprocessing + checks, save Parquet
 │   ├── train.ipynb      # 3. train all 24 runs, summarize results
 │   └── plots.ipynb      # 4. result, data and prediction plots
-├── reports/figures/     # saved plots
+├── reports/
+│   ├── figures/         # saved plots
+│   └── presentation/    # final slides (PDF)
 ├── data/                # raw and processed data (not in git)
 └── outputs/             # results JSON, checkpoints, test predictions (not in git)
 ```
@@ -107,7 +140,7 @@ FraudFormer/
 
 The notebooks were run in **Google Colab** (A100, High-RAM) with the project folder in Google Drive. In each notebook, set `PROJECT` to your folder path.
 
-1. Put the TabFormer zip in `data/raw/`.
+1. Download `tabformer.zip` into `data/raw/` (see [What to download](#what-to-download)).
 2. `notebooks/data.ipynb`: extracts and converts the data to Parquet.
 3. `notebooks/preprocess.ipynb`: writes `data/processed/tabformer_clean.parquet` and `tabformer_meta.json`.
 4. `notebooks/train.ipynb`: trains the grid. Runs with an existing results file are skipped. All 24 runs take about 6 hours on one A100.
